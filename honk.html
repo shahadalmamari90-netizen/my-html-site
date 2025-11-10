@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>هونك - تقسيط الأجهزة الإلكترونية بسهولة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent1: #0d6832; /* dark green */
+      --accent2: #ff7b00; /* orange */
+      --bg: #ffffff;
+      --text: #1b1b1f;
+      --muted: #6b6b73;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      height: 100%; margin: 0;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background: linear-gradient(180deg, #f9fff9 0%, #fff9f4 100%);
+      color: var(--text);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 28px; }
+
+    /* Header */
+    .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo img { width: 60px; height: 60px; border-radius: 12px; }
+    .brand h1 { margin: 0; font-size: 22px; color: var(--accent1); }
+    .slogan { font-size: 13px; color: var(--accent2); }
+
+    .nav { display: flex; gap: 12px; align-items: center; }
+    .nav a { padding: 8px 12px; border-radius: 8px; transition: 0.3s; }
+    .nav a:hover { background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: white; }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center;
+      margin-top: 22px; padding: 28px; border-radius: 16px;
+      background: linear-gradient(90deg, rgba(13,104,50,0.08), rgba(255,123,0,0.05));
+    }
+    .headline { font-size: 28px; font-weight: 700; color: var(--accent1); }
+    .sub { color: var(--muted); line-height: 1.6; }
+    .cta-row { display: flex; gap: 12px; align-items: center; }
+    .btn { padding: 12px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: #fff; }
+    .btn-whatsapp { background: #25D366; color: white; display: inline-flex; align-items: center; gap: 8px; }
+
+    /* Features */
+    .features { display: flex; gap: 12px; margin-top: 16px; }
+    .feature { background: var(--card); padding: 14px; border-radius: 12px; flex: 1; box-shadow: 0 6px 20px rgba(20,20,30,0.04); }
+    .feature h4 { margin: 0 0 8px 0; color: var(--accent1); }
+
+    /* Products */
+    .products { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 20px; }
+    .product { background: var(--card); padding: 12px; border-radius: 12px; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+    .product img { width: 100%; height: 150px; border-radius: 8px; object-fit: cover; }
+    .price { font-weight: 700; color: var(--accent2); }
+
+    /* Offers */
+    .offers { margin-top: 40px; }
+    .offers h3 { color: var(--accent1); margin-bottom: 12px; }
+    .offer { background: var(--card); padding: 18px; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.05); margin-bottom: 12px; }
+    .offer strong { color: var(--accent2); }
+
+    /* Brands */
+    .brands { margin-top: 40px; }
+    .brands h3 { color: var(--accent1); margin-bottom: 16px; }
+    .brand-logos { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+    .brand-logos img { width: 100px; height: 100px; object-fit: contain; filter: grayscale(20%); transition: 0.3s; }
+    .brand-logos img:hover { filter: none; transform: scale(1.05); }
+
+    /* About & Contact */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+    .card { background: var(--card); padding: 18px; border-radius: 12px; box-shadow: 0 8px 24px rgba(20,20,30,0.03); }
+    #about p { line-height: 1.7; }
+    #about strong { color: var(--accent1); }
+
+    footer { margin-top: 28px; text-align: center; color: var(--muted); }
+
+    /* Modal form */
+    .modal {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center;
+      z-index: 1000; transition: 0.3s;
+    }
+    .modal-content {
+      background: #fff; padding: 24px; border-radius: 14px; width: 90%; max-width: 400px;
+      text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .modal-content h3 { margin-bottom: 12px; color: var(--accent1); }
+    .input-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .input-row img { width: 24px; height: 24px; }
+    .modal-content input {
+      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc;
+    }
+    .modal-content button {
+      margin-top: 10px; background: linear-gradient(135deg, var(--accent1), var(--accent2)); color: #fff;
+      padding: 10px 16px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;
+    }
+
+    @media (max-width:900px) {
+      .products { grid-template-columns: repeat(2,1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width:520px) {
+      .products { grid-template-columns: 1fr; }
+      .header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Modal form -->
+  <div id="signupModal" class="modal">
+    <div class="modal-content">
+      <h3>تسجيل بسيط</h3>
+      <p style="color:var(--muted); font-size:14px;">الحقول اختيارية</p>
+      <div class="input-row"><img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png"><input type="text" placeholder="الاسم (اختياري)"></div>
+      <div class="input-row"><img src="https://cdn-icons-png.flaticon.com/512/732/732200.png"><input type="email" placeholder="البريد الإلكتروني (اختياري)"></div>
+      <div class="input-row"><img src="https://cdn-icons-png.flaticon.com/512/597/597177.png"><input type="tel" placeholder="رقم الهاتف (اختياري)"></div>
+      <button onclick="closeModal()">إرسال</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">
+          
+
+        </div>
+        <div>
+          <h2>هونك HONK</h2>
+          <div class="slogan">خطوتك السهلة نحو أحدث الأجهزة</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#products">المنتجات</a>
+        <a href="#offers">العروض</a>
+        <a href="#brands">الماركات</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="headline">هونك – تقسيط الأجهزة بسهولة وبدون تعقيد</div>
+        <div class="sub">احصل على أحدث الأجهزة اليوم وادفع على دفعات شهرية مريحة. بدون دفعة مقدمة كبيرة ولا تعقيدات.</div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#products">تسوق الآن</a>
+          <a class="btn btn-whatsapp" href="https://wa.me/96898272408" target="_blank">📱 تواصل عبر واتساب</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="features">
+      <div class="feature"><h4>دفعات مرنة</h4><p>خطط تناسب ميزانيتك الشهرية.</p></div>
+      <div class="feature"><h4>أحدث الأجهزة</h4><p>هواتف، لابتوبات، سماعات، وأكثر.</p></div>
+      <div class="feature"><h4>دعم سريع</h4><p>فريق جاهز للمساعدة عبر واتساب.</p></div>
+    </div>
+
+    <!-- Offers -->
+    <section class="offers" id="offers">
+      <h3>🔥 عروض هذا الشهر</h3>
+      <div class="offer"><strong>خصم 20%</strong> على جميع الهواتف الذكية عند الدفع بالتقسيط لمدة 6 أشهر.</div>
+      <div class="offer"><strong>توصيل مجاني</strong> لجميع الطلبات فوق 50 ر.ع.</div>
+      <div class="offer"><strong>عرض خاص</strong>: سماعة هدية مع كل لابتوب جديد.</div>
+    </section>
+
+    <!-- Products -->
+    <h3 id="products" style="margin-top:24px;color:var(--accent1)">منتجاتنا</h3>
+    <div class="products">
+      <div class="product"><img src="https://m.media-amazon.com/images/I/61Bn3PUKfhL._AC_SL1500_.jpg" alt="هاتف"><div>هاتف ذكي</div><div class="price">من 15 ر.ع / شهر</div></div>
+      <div class="product"><img src="https://tse1.mm.bing.net/th/id/OIP.XToZAWGIrE0ocfWHd2saFQHaHa?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="لابتوب"><div>لابتوب</div><div class="price">من 45 ر.ع / شهر</div></div>
+      <div class="product"><img src="https://mimg6cdn.haraj.com.sa/userfiles30/2023-04-08/828x712_B81F9DCC-B4E7-429A-96BE-C196CC54013D.jpg" alt="سماعات"><div>سماعات</div><div class="price">من 5 ر.ع / شهر</div></div>
+    </div>
+
+    <!-- Brands -->
+    <section class="brands" id="brands">
+      <h3>الماركات المشهورة</h3>
+      <div class="brand-logos">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Apple">
+        <img src="https://cdn.prod.website-files.com/653640ec5190e82a7e6b73b8/65365e61b67c5237c04d9e93_samsung.png" alt="Samsung">
+        <img src="https://www.cio.com/wp-content/uploads/2023/05/huawei-logo_vertical-150ppi-100833739-orig-9.jpg?quality=50&strip=all&w=1024" alt="Huawei">
+        <img src="https://www.sony.net/top/2017/img/icon/top-og.jpg" alt="Sony">
+        <img src="https://www.hp.com/content/dam/sites/worldwide/dems/hp_og_image.jpg" alt="HP">
+      </div>
+    </section>
+
+    <div class="two-col">
+      <div class="card" id="about">
+        <h3 style="color:var(--accent1)">من نحن</h3>
+        <p><strong>هونك</strong> هي منصة تسهّل شراء أحدث الأجهزة الإلكترونية بالتقسيط المريح والميسر. نؤمن بأن التكنولوجيا يجب أن تكون في متناول الجميع، لذلك نوفر خطط دفع مرنة وواضحة.</p>
+        <p style="color:var(--accent2); font-weight:600;">هدفنا: تمكين الجميع من اقتناء أجهزتهم المفضلة بسهولة.</p>
+      </div>
+
+      <div class="card" id="contact">
+        <h3 style="color:var(--accent1)">تواصل معنا</h3>
+        <p>Whatsapp: <a href="https://wa.me/96898272408" target="_blank">98272408</a></p>
+        <p>
+         <p>Ins: <a href="https://www.instagram.com/honk.om" target="_blank"> Instagram</a></p> 
+         Tik: <a href="https://www.tiktok.com/@honk.om" target="_blank">		  TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <footer>© <strong>هونك HONK</strong> — جميع الحقوق محفوظة</footer>
+  </div>
+
+  <script>
+    function closeModal() {
+      document.getElementById('signupModal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
